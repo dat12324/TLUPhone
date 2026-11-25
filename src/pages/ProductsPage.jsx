@@ -229,9 +229,6 @@ const ProductsPage = () => {
       <ProductsPromoHeader activeBrands={activeBrands} loading={brandsLoading} />
       <ProductsFilters
         searchQuery={searchQuery}
-        onSearchChange={handleSearchChange}
-        onClearSearch={() => handleSearchChange('')}
-        onSearchSubmit={scrollToResults}
         brandQuery={brandQuery}
         selectedBrandName={selectedBrandName}
         total={pagination.total}

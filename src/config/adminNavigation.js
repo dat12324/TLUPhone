@@ -1,7 +1,5 @@
 import {
-  FiBarChart2,
   FiBox,
-  FiCpu,
   FiGrid,
   FiImage,
   FiLayers,
@@ -33,13 +31,6 @@ export const adminNavigation = [
     items: [
       { path: '/admin/vouchers', segment: 'vouchers', label: 'Voucher', title: 'Quản lý voucher', icon: FiTag },
       { path: '/admin/banners', segment: 'banners', label: 'Banner', title: 'Quản lý banner', icon: FiImage },
-    ],
-  },
-  {
-    label: 'Hệ thống',
-    items: [
-      { path: '/admin/ai-data', segment: 'ai-data', label: 'Dữ liệu AI', title: 'Dữ liệu AI', icon: FiCpu },
-      { path: '/admin/reports', segment: 'reports', label: 'Báo cáo thống kê', title: 'Báo cáo thống kê', icon: FiBarChart2 },
     ],
   },
 ]

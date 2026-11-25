@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../../lib/api'
 import {
-  FiCpu,
   FiMessageCircle,
   FiMinus,
   FiSend,
@@ -10,11 +9,9 @@ import {
 } from 'react-icons/fi'
 
 const suggestedQuestions = [
-  'Điện thoại dưới 10 triệu',
   'Điện thoại chơi game tốt',
   'Điện thoại chụp ảnh đẹp',
-  '5 điện thoại pin trâu nhất',
-  'So sánh điện thoại',
+
 ]
 
 const initialMessages = [
@@ -30,17 +27,47 @@ const GREETING_SEEN_KEY = 'tluphone_chat_greeting_seen'
 
 const ChatAvatar = ({ small = false }) => (
   <span className={`flex shrink-0 items-center justify-center rounded-full bg-primary text-white ${small ? 'h-7 w-7' : 'h-9 w-9'}`}>
-    <FiCpu className={small ? 'text-sm' : 'text-lg'} />
+    <FiMessageCircle className={small ? 'text-sm' : 'text-lg'} />
   </span>
 )
 
-const ChatMessage = ({ message }) => {
+const ChatComparison = ({ comparison }) => (
+  <div className="mb-3 min-w-0">
+    <div tabIndex={0} role="region" aria-label="Bảng so sánh điện thoại, cuộn ngang để xem đầy đủ" className="max-w-full overflow-x-auto rounded-lg border border-slate-200 bg-white focus-visible:outline-primary">
+      <table className="w-full min-w-[480px] border-collapse text-left text-xs leading-5">
+        <caption className="sr-only">So sánh điện thoại theo dữ liệu TLUPhone</caption>
+        <thead className="bg-slate-50 text-slate-900">
+          <tr>
+            <th scope="col" className="min-w-28 p-2 align-top">Tiêu chí</th>
+            {comparison.products.map(product => (
+              <th scope="col" key={product.slug} className="min-w-36 p-2 align-top">{product.name}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.rows.map(row => (
+            <tr key={row.key} className="border-t border-slate-200">
+              <th scope="row" className="p-2 align-top font-medium text-slate-600">{row.label}</th>
+              {row.values.map((value, index) => (
+                <td key={index} className="p-2 align-top break-words">{value}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p className="mt-2 text-xs leading-5 text-slate-500">{comparison.priceNote}</p>
+  </div>
+)
+
+const ChatMessage = ({ message, onLoadMore, loading = false }) => {
   const isUser = message.role === 'user'
 
   return (
     <div className={`flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'}`}>
       {!isUser && <ChatAvatar small />}
-      <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-5 ${isUser ? 'rounded-br-md bg-primary text-white' : 'rounded-bl-md bg-slate-100 text-slate-700'}`}>
+      <div className={`min-w-0 max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-5 ${isUser ? 'rounded-br-md bg-primary text-white' : 'rounded-bl-md bg-slate-100 text-slate-700'}`}>
+        {message.comparison && <ChatComparison comparison={message.comparison} />}
         {message.content.split('\n').map((line, index) => (
           <span key={`${message.id}-${index}`}>
             {line}
@@ -67,6 +94,7 @@ const ChatMessage = ({ message }) => {
                 />
                 <span className="min-w-0">
                   <span className="line-clamp-2 font-semibold">{product.name}</span>
+                  {product.version && <span className="mt-1 block text-xs text-slate-500">{product.version}</span>}
                   <span className="mt-1 block font-semibold text-primary">
                     {product.price == null ? 'Xem giá chi tiết' : `${product.price.toLocaleString('vi-VN')}₫`}
                   </span>
@@ -74,6 +102,16 @@ const ChatMessage = ({ message }) => {
               </Link>
             ))}
           </div>
+        )}
+        {message.nextPage && onLoadMore && (
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => onLoadMore(message.nextPage)}
+            className="mt-3 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-primary hover:text-primary focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Xem thêm
+          </button>
         )}
       </div>
     </div>
@@ -122,15 +160,19 @@ const ChatbotWidget = () => {
     setIsOpen(true)
   }
 
-  const handleSend = async (event, presetContent = '') => {
+  const handleSend = async (event, presetContent = '', displayContent = '') => {
     event?.preventDefault()
     const content = (presetContent || input).trim()
     if (!content || requestRef.current) return
     const controller = new AbortController()
     requestRef.current = controller
     const history = messages.filter(message => message.id !== 'welcome')
-      .slice(-10).map(({ role, content }) => ({ role, content: content.slice(0, 2000) }))
-    const userMessage = { id: `user-${Date.now()}`, role: 'user', content }
+      .slice(-10).map(({ role, content, products }) => {
+        const names = role === 'assistant' ? products?.map(product => product.name).filter(Boolean).slice(0, 10) : []
+        const context = names?.length ? `Sản phẩm đã giới thiệu: ${names.map(name => name.slice(0, 120)).join('; ')}.\n` : ''
+        return { role, content: `${context}${content}`.slice(0, 2000) }
+      })
+    const userMessage = { id: `user-${Date.now()}`, role: 'user', content: displayContent || content }
     setMessages(current => [...current, userMessage])
     setInput('')
     setError('')
@@ -140,12 +182,12 @@ const ChatbotWidget = () => {
         skipAuth: true, signal: controller.signal, timeout: 65000,
       })
       setMessages(current => [...current, {
-        id: `assistant-${Date.now()}`, role: 'assistant', content: data.message, products: data.products,
+        id: `assistant-${Date.now()}`, role: 'assistant', content: data.reply ?? data.message, products: data.products, comparison: data.comparison, nextPage: data.nextPage,
       }])
     } catch (error) {
       if (!controller.signal.aborted) {
         setError(error.message)
-        setInput(content)
+        setInput(displayContent || content)
         setMessages(current => current.filter(message => message.id !== userMessage.id))
       }
     } finally {
@@ -181,7 +223,7 @@ const ChatbotWidget = () => {
           <header className="flex shrink-0 items-center justify-between bg-secondary px-4 py-3 text-white">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary">
-                <FiCpu className="text-lg" />
+                <FiMessageCircle className="text-lg" />
               </span>
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-bold">Trợ lý TLUPhone</h2>
@@ -202,7 +244,11 @@ const ChatbotWidget = () => {
           </header>
 
           <div className="flex-1 space-y-3 overflow-y-auto bg-white p-3.5 sm:p-4">
-            {messages.map((message) => <ChatMessage key={message.id} message={message} />)}
+            {messages.map((message, index) => (
+              <ChatMessage key={message.id} message={message} loading={isTyping}
+                onLoadMore={index === messages.length - 1
+                  ? nextPage => handleSend(null, nextPage, 'Xem thêm điện thoại') : undefined} />
+            ))}
 
             {messages.length === 1 && (
               <div className="space-y-2 pt-1">
@@ -257,7 +303,7 @@ const ChatbotWidget = () => {
           aria-label="Trợ lý AI TLUPhone"
           aria-expanded={isOpen}
         >
-          {isOpen ? <FiMessageCircle className="text-2xl" /> : <FiCpu className="text-2xl" />}
+          <FiMessageCircle className="text-2xl" />
         </button>
         <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-md bg-secondary px-2.5 py-1.5 text-xs text-white opacity-0 shadow-md transition group-hover:opacity-100">
           Trợ lý AI TLUPhone

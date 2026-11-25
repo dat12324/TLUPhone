@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FiArrowRight } from 'react-icons/fi'
 import BannerCarousel from '../common/BannerCarousel'
@@ -23,6 +24,7 @@ const ProductsPromoHeader = ({ activeBrands, loading }) => {
   const android = useBanners('product-android')
   const [searchParams] = useSearchParams()
   const selectedBrand = searchParams.get('brand')
+  const [failedLogos, setFailedLogos] = useState({})
 
 
   return (
@@ -33,7 +35,7 @@ const ProductsPromoHeader = ({ activeBrands, loading }) => {
           {android.banners.length > 0 && <BannerCarousel items={android.banners} interval={7000} ariaLabel="Banner Android" renderSlide={banner => <PromoCard banner={banner} android />} />}
         </div>
       )}
-      <h2 className="mb-4 text-2xl font-bold text-secondary md:text-3xl">Hãng</h2>
+      <h2 className="mb-4 text-2xl font-bold text-secondary">Hãng</h2>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10">
         {loading ? Array.from({ length: 10 }).map((_, index) => (
           <span key={index} className="h-14 animate-pulse rounded-lg border border-slate-200 bg-white" aria-hidden="true" />
@@ -45,15 +47,25 @@ const ProductsPromoHeader = ({ activeBrands, loading }) => {
               key={brand.name}
               to={isSelected ? '/products' : `/products?brand=${encodeURIComponent(brand.slug)}`}
               aria-current={isSelected ? 'true' : undefined}
+              aria-label={`Xem điện thoại ${brand.name}`}
+              title={brand.name}
               className={`flex h-14 items-center justify-center rounded-lg border px-2 text-center text-sm font-bold transition-all duration-200 active:scale-95 ${
                 isSelected
                   ? 'scale-[1.02] border-primary bg-primary/10 text-primary shadow-md ring-2 ring-primary/15'
                   : 'border-gray-200 bg-white text-gray-800 shadow-sm hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-md'
               }`}
             >
-              <span className={brand.name === 'OPPO' || brand.name === 'realme' ? 'text-xl font-medium' : ''}>
-                {brand.name}
-              </span>
+              {brand.logo && failedLogos[brand.slug] !== brand.logo ? (
+                <img
+                  src={brand.logo}
+                  alt=""
+                  loading="lazy"
+                  className="h-7 w-28 max-w-full object-contain sm:h-8"
+                  onError={() => setFailedLogos(current => ({ ...current, [brand.slug]: brand.logo }))}
+                />
+              ) : (
+                <span className="truncate">{brand.name}</span>
+              )}
             </Link>
           )
         })}

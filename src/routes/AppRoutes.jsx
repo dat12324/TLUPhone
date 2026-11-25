@@ -20,6 +20,7 @@ import CategoriesPage from '../pages/admin/CategoriesPage'
 import ProductsAdminPage from '../pages/admin/ProductsAdminPage'
 import BannersPage from '../pages/admin/BannersPage'
 import VouchersPage from '../pages/admin/VouchersPage'
+import CustomersPage from '../pages/admin/CustomersPage'
 import { adminPages } from '../config/adminNavigation'
 
 const AppRoutes = () => (
@@ -45,7 +46,8 @@ const AppRoutes = () => (
       <Route path="orders" element={<OrdersPage admin />} />
       <Route path="banners" element={<BannersPage />} />
       <Route path="vouchers" element={<VouchersPage />} />
-      {adminPages.filter((page) => !['dashboard', 'brands', 'categories', 'products', 'banners', 'orders', 'vouchers'].includes(page.segment)).map((page) => (
+      <Route path="customers" element={<CustomersPage />} />
+      {adminPages.filter((page) => !['dashboard', 'brands', 'categories', 'products', 'banners', 'orders', 'customers', 'vouchers'].includes(page.segment)).map((page) => (
         <Route
           key={page.path}
           path={page.segment}

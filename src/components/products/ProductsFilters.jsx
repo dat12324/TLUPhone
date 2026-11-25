@@ -1,5 +1,6 @@
+import ProductsCategories from './ProductsCategories'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { FiSearch, FiFilter, FiX, FiChevronDown, FiStar, FiTag, FiArrowUp, FiArrowDown } from 'react-icons/fi'
+import { FiFilter, FiX, FiChevronDown, FiStar, FiTag, FiArrowUp, FiArrowDown } from 'react-icons/fi'
 import { priceRanges } from '../../config/catalog'
 
 const filterGroups = [
@@ -63,8 +64,8 @@ const FilterOptions = ({ group, value, onToggle, mobile = false, all = false }) 
 )
 
 const ProductsFilters = ({
-  searchQuery, onSearchChange, onClearSearch, onSearchSubmit,
-  brandQuery, selectedBrandName, total, appliedFilters, activeFilterGroups,
+  searchQuery,
+  brandQuery, appliedFilters, activeFilterGroups,
   onApply, onRemoveGroup, onClear, sortBy, onSortChange,
 }) => {
   const [draftFilters, setDraftFilters] = useState(appliedFilters)
@@ -141,7 +142,7 @@ const ProductsFilters = ({
 
   const activeFiltersContent = activeFilterGroups.length > 0 && (
     <section className="my-6" aria-label="Bộ lọc đã áp dụng">
-      <h2 className="mb-3 text-lg font-bold text-secondary">Đang lọc theo</h2>
+      <h2 className="mb-3 text-2xl font-bold text-secondary">Đang lọc theo</h2>
       <div className="flex flex-wrap items-center gap-2.5">
         {activeFilterGroups.map(group => (
           <div key={group.key} className="inline-flex max-w-full items-center gap-2 rounded-xl border border-gray-300 bg-gray-50 py-1.5 pl-3.5 pr-1.5 text-sm">
@@ -192,60 +193,10 @@ const ProductsFilters = ({
 
   return (
     <>
-      {/* Tiêu đề trang & Khu vực kết quả tìm kiếm */}
-      <div className="mb-6">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-2xl md:text-3xl font-bold text-secondary">
-            {brandQuery ? `Điện thoại ${selectedBrandName}` : 'Tất cả điện thoại'}
-          </h1>
-          {searchQuery && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-semibold text-primary">
-              <FiSearch className="text-xs" />
-              <span>Kết quả cho: "{searchQuery}"</span>
-            </span>
-          )}
-        </div>
-        <p className="text-gray-500 text-sm mt-1">
-          {searchQuery
-            ? `Tìm thấy ${total} sản phẩm phù hợp với từ khóa "${searchQuery}"`
-            : `Tìm thấy ${total} sản phẩm chính hãng`}
-        </p>
-      </div>
+      <ProductsCategories />
 
-      {/* Thanh tìm kiếm + sắp xếp + nút lọc mobile */}
+      {/* Sắp xếp và bộ lọc mobile */}
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        {/* Ô tìm kiếm */}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            onSearchSubmit()
-          }}
-          className="relative flex-1"
-          role="search"
-        >
-          <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-          <input
-            type="text"
-            placeholder="Tìm theo tên, hãng..."
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg py-2.5 pl-10 pr-10
-                       text-sm focus:outline-none focus:border-primary focus:ring-1 
-                       focus:ring-primary transition-colors"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={onClearSearch}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 
-                         hover:text-secondary p-1"
-              aria-label="Xóa từ khóa tìm kiếm"
-            >
-              <FiX className="text-sm" />
-            </button>
-          )}
-        </form>
-
         {/* Sắp xếp trên mobile */}
         <div className="relative lg:hidden">
           <select
