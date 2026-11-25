@@ -11,6 +11,7 @@ import {
 const suggestedQuestions = [
   'Điện thoại chơi game tốt',
   'Điện thoại chụp ảnh đẹp',
+  'Điện thoại pin trâu',
 
 ]
 
@@ -56,7 +57,7 @@ const ChatComparison = ({ comparison }) => (
         </tbody>
       </table>
     </div>
-    <p className="mt-2 text-xs leading-5 text-slate-500">{comparison.priceNote}</p>
+   
   </div>
 )
 
@@ -130,13 +131,14 @@ const ChatbotWidget = () => {
   const [input, setInput] = useState('')
   const [messages, setMessages] = useState(initialMessages)
   const [isTyping, setIsTyping] = useState(false)
-  const messagesEndRef = useRef(null)
+  const messagesContainerRef = useRef(null)
   const [error, setError] = useState('')
   const requestRef = useRef(null)
 
   useEffect(() => {
-    if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const container = messagesContainerRef.current
+    if (isOpen && container) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' })
     }
   }, [isOpen, messages, isTyping])
 
@@ -243,7 +245,7 @@ const ChatbotWidget = () => {
             </div>
           </header>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-white p-3.5 sm:p-4">
+          <div ref={messagesContainerRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-white p-3.5 sm:p-4">
             {messages.map((message, index) => (
               <ChatMessage key={message.id} message={message} loading={isTyping}
                 onLoadMore={index === messages.length - 1
@@ -274,10 +276,9 @@ const ChatbotWidget = () => {
                 <div className="rounded-2xl rounded-bl-md bg-slate-100 px-4 py-3 text-xs text-slate-400">Đang soạn tin...</div>
               </div>
             )}
-            <div ref={messagesEndRef} />
           </div>
 
-          {error && <p role="alert" className="border-t border-rose-100 px-3 pt-2 text-sm text-red-600">{error}</p>}
+          {error && <p role="alert" className="shrink-0 border-t border-rose-100 px-3 pt-2 text-sm text-red-600">{error}</p>}
           <form onSubmit={handleSend} className="flex shrink-0 items-center gap-2 border-t border-slate-100 bg-white p-3">
             <input
               value={input}
