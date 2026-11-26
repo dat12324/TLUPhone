@@ -52,7 +52,7 @@ const LoginPage = () => {
       return
     }
 
-    const requested = location.state?.from?.pathname
+    const requested = location.state?.from?.pathname === '/orders' ? '/orders' + (location.state.from.search || '') : location.state?.from?.pathname
     const destination = result.user.role === 'admin' ? requested || '/admin' : requested?.startsWith('/admin') ? '/' : requested || '/'
     navigate(destination, { replace: true })
   }
@@ -64,7 +64,7 @@ const LoginPage = () => {
     const result = await googleLogin(credential, form.remember)
     setSubmitting(false)
     if (!result.success) { setErrors({ form: result.message }); return }
-    const requested = location.state?.from?.pathname
+    const requested = location.state?.from?.pathname === '/orders' ? '/orders' + (location.state.from.search || '') : location.state?.from?.pathname
     const destination = result.user.role === 'admin' ? requested || '/admin' : requested?.startsWith('/admin') ? '/' : requested || '/'
     navigate(destination, { replace: true })
   }

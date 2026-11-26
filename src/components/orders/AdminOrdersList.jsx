@@ -26,18 +26,18 @@ export default function AdminOrdersList({ orders, pagination, page, search, stat
   const totalPages = Math.max(1, pagination.totalPages || 0)
   const startPage = Math.max(1, Math.min(page - 2, totalPages - 4))
   const pages = Array.from({length:Math.min(5,totalPages)}, (_,index) => startPage + index)
-  const counts = orders.reduce((result, order) => ({...result,[order.status]:(result[order.status] || 0) + 1}), {})
+  const counts = pagination.statusCounts
   const unavailable = loading || Boolean(error)
   return <div className="space-y-5">
     <header>
       <h1 className="text-2xl font-bold tracking-tight text-secondary">Quản lý đơn hàng</h1>
       <p className="mt-1.5 text-sm text-slate-500">Theo dõi và xử lý các đơn hàng của cửa hàng.</p>
     </header>
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
       <StatCard icon={FiShoppingCart} label="Tổng đơn phù hợp" value={unavailable ? '—' : pagination.total} note="Theo bộ lọc hiện tại" />
       {[
-        ['pending',FiClock,'amber'], ['shipping',FiTruck,'blue'], ['delivered',FiCheckCircle,'emerald'], ['cancelled',FiXCircle,'rose'],
-      ].map(([key,icon,tone]) => <StatCard key={key} icon={icon} tone={tone} label={statuses[key][0]} value={unavailable ? '—' : counts[key] || 0} note="Trên trang hiện tại" />)}
+        ['pending',FiClock,'amber'], ['confirmed',FiCheckCircle,'blue'], ['shipping',FiTruck,'blue'], ['delivered',FiCheckCircle,'emerald'], ['cancelled',FiXCircle,'rose'],
+      ].map(([key,icon,tone]) => <StatCard key={key} icon={icon} tone={tone} label={statuses[key][0]} value={unavailable || !counts ? '—' : counts[key] ?? 0} note="Theo bộ lọc hiện tại" />)}
     </div>
     <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 lg:flex-row">
       <div className="relative min-w-0 flex-1">

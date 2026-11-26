@@ -1,10 +1,11 @@
 import OrderReviews from '../components/orders/OrderReviews'
 import { useEffect, useRef, useState } from 'react'
-import { Navigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { FiArrowLeft } from 'react-icons/fi'
 import api from '../lib/api.js'
 import { useAuth } from '../context/AuthContext'
 import SideDrawer from '../components/common/SideDrawer'
+import PaymentResult from '../components/orders/PaymentResult'
 import OrderDetail from '../components/orders/OrderDetail'
 import AdminOrdersList from '../components/orders/AdminOrdersList'
 import CustomerOrdersList from '../components/orders/CustomerOrdersList'
@@ -33,6 +34,7 @@ const OrdersPage = ({ admin = false }) => {
   const action = useRef(false)
   const detailRequest = useRef(null)
   const userId = user?._id || user?.id
+  const location = useLocation()
   const [searchParams] = useSearchParams()
   const notificationOrderId = searchParams.get('orderId')
   const paymentReturn = searchParams.has('paymentStatus')
@@ -126,8 +128,10 @@ const OrdersPage = ({ admin = false }) => {
   }
 
   if (authLoading) return <p className="p-8 text-center text-slate-500">Đang tải tài khoản…</p>
-  if (!isAuthenticated) return <Navigate to="/login" replace state={{ from: { pathname: '/orders' } }} />
+  if (!isAuthenticated) return <Navigate to="/login" replace state={{ from: { pathname: '/orders', search: location.search } }} />
   if (admin && user?.role !== 'admin') return <Navigate to="/" replace />
+
+  if (paymentReturn && !admin) return <PaymentResult key={notificationOrderId} order={detail?._id === notificationOrderId ? detail : null} error={actionError} orderId={notificationOrderId} />
 
   if (detail && !admin) return <div className="min-h-[70vh] bg-slate-100/70 py-6 sm:py-8">
     <div className="mx-auto max-w-6xl space-y-4 px-4 sm:px-6">
