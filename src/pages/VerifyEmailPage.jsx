@@ -1,3 +1,4 @@
+import siteConfig from '../data/siteConfig'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { FiCheckCircle } from 'react-icons/fi'
@@ -66,7 +67,7 @@ const VerifyEmailPage = () => {
     finally { setBusy(false) }
   }
 
-  return <AuthLayout title="Xác thực email" subtitle="Xác nhận email để hoàn thiện thông tin tài khoản TLUPhone.">
+  return <AuthLayout title="Xác thực email" subtitle={`Xác nhận email để hoàn thiện thông tin tài khoản ${siteConfig.name}.`}>
     {status === 'checking' ? <p role="status" className="rounded-lg bg-blue-50 p-4 text-sm text-blue-700">Đang xác thực liên kết…</p> : <>
       {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-600">{error}</p>}
       {message && <p role="status" className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}

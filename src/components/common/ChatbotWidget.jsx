@@ -1,3 +1,4 @@
+import siteConfig from '../../data/siteConfig'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../../lib/api'
@@ -19,7 +20,7 @@ const initialMessages = [
   {
     id: 'welcome',
     role: 'assistant',
-    content: 'Xin chào! 👋\nTôi là trợ lý AI của TLUPhone.\nTôi có thể giúp bạn tìm điện thoại phù hợp với nhu cầu và ngân sách.',
+    content: `Xin chào! 👋\nTôi là trợ lý AI của ${siteConfig.name}.\nTôi có thể giúp bạn tìm điện thoại phù hợp với nhu cầu và ngân sách.`,
     timestamp: Date.now(),
   },
 ]
@@ -36,7 +37,7 @@ const ChatComparison = ({ comparison }) => (
   <div className="mb-3 min-w-0">
     <div tabIndex={0} role="region" aria-label="Bảng so sánh điện thoại, cuộn ngang để xem đầy đủ" className="max-w-full overflow-x-auto rounded-lg border border-slate-200 bg-white focus-visible:outline-primary">
       <table className="w-full min-w-[480px] border-collapse text-left text-xs leading-5">
-        <caption className="sr-only">So sánh điện thoại theo dữ liệu TLUPhone</caption>
+        <caption className="sr-only">So sánh điện thoại theo dữ liệu {siteConfig.name}</caption>
         <thead className="bg-slate-50 text-slate-900">
           <tr>
             <th scope="col" className="min-w-28 p-2 align-top">Tiêu chí</th>
@@ -221,14 +222,14 @@ const ChatbotWidget = () => {
       )}
 
       {isOpen && (
-        <section className="absolute bottom-16 right-0 flex h-[min(600px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-400/30 sm:bottom-16 sm:h-[min(600px,calc(100vh-8rem))]" aria-label="Trợ lý AI TLUPhone">
+        <section className="absolute bottom-16 right-0 flex h-[min(600px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-400/30 sm:bottom-16 sm:h-[min(600px,calc(100vh-8rem))]" aria-label={`Trợ lý AI ${siteConfig.name}`}>
           <header className="flex shrink-0 items-center justify-between bg-secondary px-4 py-3 text-white">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary">
                 <FiMessageCircle className="text-lg" />
               </span>
               <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold">Trợ lý TLUPhone</h2>
+                <h2 className="truncate text-sm font-bold">Trợ lý {siteConfig.name}</h2>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Sẵn sàng hỗ trợ
@@ -301,13 +302,13 @@ const ChatbotWidget = () => {
           type="button"
           onClick={openChat}
           className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-rose-300/50 transition hover:-translate-y-0.5 hover:bg-rose-700 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-primary/20"
-          aria-label="Trợ lý AI TLUPhone"
+          aria-label={`Trợ lý AI ${siteConfig.name}`}
           aria-expanded={isOpen}
         >
           <FiMessageCircle className="text-2xl" />
         </button>
         <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-md bg-secondary px-2.5 py-1.5 text-xs text-white opacity-0 shadow-md transition group-hover:opacity-100">
-          Trợ lý AI TLUPhone
+          Trợ lý AI {siteConfig.name}
         </span>
       </div>
     </div>

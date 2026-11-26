@@ -1,3 +1,4 @@
+import siteConfig from '../../../data/siteConfig'
 import CatalogActions from '../shared/CatalogActions'
 import { FiFolder } from 'react-icons/fi'
 import { formatAdminDate } from '../../../utils/adminFormatters'
@@ -5,7 +6,7 @@ import { formatAdminDate } from '../../../utils/adminFormatters'
 const CategoriesTable = ({ categories, onEdit, onStatusChange }) => (
   <div className="overflow-x-auto">
     <table className="w-full min-w-[920px] table-fixed text-left text-sm">
-      <caption className="sr-only">Danh sách danh mục sản phẩm TLUPhone</caption>
+      <caption className="sr-only">Danh sách danh mục sản phẩm {siteConfig.name}</caption>
       <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
         <tr>
           <th scope="col" className="w-[32%] px-5 py-3 font-semibold">Danh mục</th>

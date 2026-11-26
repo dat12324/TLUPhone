@@ -1,3 +1,4 @@
+import siteConfig from '../data/siteConfig'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FiStar, FiAward, FiChevronRight } from 'react-icons/fi'
@@ -84,7 +85,7 @@ const HomePage = () => {
           icon={FiAward}
           tone="bg-rose-100 text-primary"
           title="Điện thoại mới"
-          description="Những mẫu điện thoại mới nhất tại TLUPhone"
+          description={`Những mẫu điện thoại mới nhất tại ${siteConfig.name}`}
           highlighted
         />
         {/* 5. Lối tắt khám phá sản phẩm */}

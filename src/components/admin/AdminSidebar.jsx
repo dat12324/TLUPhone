@@ -1,3 +1,4 @@
+import siteConfig from '../../data/siteConfig'
 import { useEffect, useRef } from 'react'
 import { FiArrowLeft, FiX } from 'react-icons/fi'
 import { Link, NavLink } from 'react-router-dom'
@@ -47,7 +48,7 @@ const AdminSidebar = ({ collapsed, mobileOpen, onCloseMobile }) => {
             to="/admin/dashboard"
             onClick={onCloseMobile}
             className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            aria-label="TLUPhone Admin"
+            aria-label={`${siteConfig.name} Admin`}
           >
             <span className="lg:hidden"><BrandLogo size="sm" /></span>
             <span className="hidden lg:inline-flex"><BrandLogo size="sm" compact={collapsed} /></span>

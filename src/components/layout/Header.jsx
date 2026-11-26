@@ -13,6 +13,7 @@ import {
 } from 'react-icons/fi'
 import { useCart } from '../../context/CartContext'
 import { useAuth } from '../../context/AuthContext'
+import siteConfig from '../../data/siteConfig'
 import BrandLogo from '../common/BrandLogo'
 import NotificationBell from './NotificationBell'
 
@@ -115,11 +116,11 @@ const Header = () => {
         <div className="container mx-auto flex items-center justify-between px-4">
           <span className="flex items-center gap-1.5 font-medium">
             <FiPhone className="text-xs" />
-            Hotline: 1900 1234
+            {siteConfig.hotline && `Hotline: ${siteConfig.hotline}`}
           </span>
           <span className="flex items-center gap-1.5 font-medium">
             <FiTruck className="text-sm" />
-            Miễn phí vận chuyển đơn từ 500K
+            {siteConfig.header.message}
           </span>
         </div>
       </div>
@@ -131,7 +132,7 @@ const Header = () => {
             to="/"
             onClick={handleNavClick}
             className="flex shrink-0 items-center gap-2 rounded-lg transition-opacity hover:opacity-80"
-            aria-label="TLUPhone - Trang chủ"
+            aria-label={`${siteConfig.name} - Trang chủ`}
           >
             <BrandLogo size="sm" responsive />
           </Link>

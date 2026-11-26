@@ -1,3 +1,4 @@
+import siteConfig from '../../data/siteConfig'
 import { FiCheck, FiCheckCircle, FiPhone, FiShoppingBag, FiTruck, FiX } from 'react-icons/fi'
 import { formatVnd } from '../../helpers/checkout'
 import { formatSkuCapacity } from '../../utils/adminFormatters'
@@ -107,7 +108,7 @@ export default function OrderDetail({ order }) {
         <section className={panel}>
           <h2 className="mb-3 text-base font-bold text-secondary">Cần hỗ trợ đơn hàng?</h2>
           <p className="leading-6 text-slate-500">Vui lòng cung cấp mã đơn hàng khi liên hệ để được hỗ trợ nhanh hơn.</p>
-          <a href="tel:19001234" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 px-4 font-semibold text-secondary transition hover:border-primary hover:text-primary"><FiPhone aria-hidden="true" />1900 1234</a>
+          <a href={`tel:${siteConfig.hotline.replace(/\s/g, "")}`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 px-4 font-semibold text-secondary transition hover:border-primary hover:text-primary"><FiPhone aria-hidden="true" />{siteConfig.hotline}</a>
         </section>
       </div>
       <section className={panel}>

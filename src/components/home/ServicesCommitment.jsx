@@ -1,3 +1,4 @@
+import siteConfig from '../../data/siteConfig'
 import { FiInfo, FiPhoneCall, FiSmartphone, FiTruck } from 'react-icons/fi'
 
 const services = [
@@ -19,7 +20,7 @@ const services = [
   {
     icon: <FiPhoneCall className="text-xl text-primary" />,
     title: 'Hỗ trợ mua hàng',
-    desc: 'Hotline 1900 1234',
+    desc: `Hotline ${siteConfig.hotline}`,
   },
 ]
 

@@ -1,4 +1,4 @@
-import brand from '../../config/brand'
+import siteConfig from '../../data/siteConfig'
 
 const sizeClasses = {
   sm: {
@@ -30,14 +30,14 @@ const BrandLogo = ({
 }) => {
   const styles = sizeClasses[size] || sizeClasses.md
   const fullLogo = variant === 'dark'
-    ? brand.logo.dark || brand.logo.light
-    : brand.logo.light
+    ? siteConfig.logo.dark || siteConfig.logo.light
+    : siteConfig.logo.light
 
   if (fullLogo) {
     return (
       <img
         src={fullLogo}
-        alt={brand.name}
+        alt={siteConfig.name}
         className={`${styles.image} w-auto object-contain ${className}`}
       />
     )
@@ -48,18 +48,18 @@ const BrandLogo = ({
   return (
     <span
       role="img"
-      aria-label={brand.name}
+      aria-label={siteConfig.name}
       className={`inline-flex shrink-0 items-center ${styles.gap} ${className}`}
     >
       <img
-        src={brand.logo.mark}
+        src={siteConfig.logo.mark}
         alt=""
         aria-hidden="true"
         className={`${styles.mark} shrink-0 object-contain ${variant === 'dark' ? 'rounded-lg bg-white p-0.5 shadow-xs' : ''}`}
       />
       {!compact && (
         <span className={`${responsive ? 'hidden sm:block' : 'block'} ${styles.text} font-extrabold tracking-tight ${textColor}`}>
-          {brand.namePrefix}<span className="text-primary">{brand.nameAccent}</span>
+          {siteConfig.namePrefix}<span className="text-primary">{siteConfig.name.slice(siteConfig.namePrefix.length)}</span>
         </span>
       )}
     </span>

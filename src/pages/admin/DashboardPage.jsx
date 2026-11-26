@@ -1,3 +1,4 @@
+import siteConfig from '../../data/siteConfig'
 import { useEffect, useState } from 'react'
 import { FiDollarSign, FiPackage, FiRefreshCw, FiShoppingBag, FiUsers } from 'react-icons/fi'
 import LowStockProducts from '../../components/admin/dashboard/LowStockProducts'
@@ -53,7 +54,7 @@ const DashboardPage = () => {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Khu vực quản trị</p>
           <h1 id="dashboard-title" className="mt-1 text-2xl font-bold tracking-tight text-secondary sm:text-3xl">Tổng quan kinh doanh</h1>
-          <p className="mt-2 text-sm text-slate-500 sm:text-base">Theo dõi tình hình kinh doanh của TLUPhone.</p>
+          <p className="mt-2 text-sm text-slate-500 sm:text-base">Theo dõi tình hình kinh doanh của {siteConfig.name}.</p>
         </div>
 
         <div className="overflow-x-auto pb-1" aria-label="Lọc Dashboard theo thời gian">

@@ -1,3 +1,4 @@
+import siteConfig from '../data/siteConfig'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/auth/AuthLayout'
@@ -203,7 +204,7 @@ const RegisterPage = () => {
               onChange={updateField}
               className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-primary"
             />
-            <span>Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật của TLUPhone.</span>
+            <span>Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật của {siteConfig.name}.</span>
           </label>
           {errors.acceptedTerms && <p className="mt-1 text-xs text-red-600">{errors.acceptedTerms}</p>}
         </div>

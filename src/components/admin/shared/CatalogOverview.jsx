@@ -1,14 +1,15 @@
+import siteConfig from '../../../data/siteConfig'
 import { FiBox, FiCheckCircle, FiEyeOff, FiFolder, FiPlus, FiTag } from 'react-icons/fi'
 import StatCard from '../dashboard/StatCard'
 
 const content = {
   brand: {
-    label: 'thương hiệu', description: 'Quản lý các thương hiệu điện thoại được kinh doanh tại TLUPhone.',
+    label: 'thương hiệu', description: `Quản lý các thương hiệu điện thoại được kinh doanh tại ${siteConfig.name}.`,
     totalIcon: FiTag, activeIcon: FiBox,
     totalNote: 'Tất cả thương hiệu trong hệ thống', activeNote: 'Thương hiệu đang được kinh doanh', inactiveNote: 'Thương hiệu tạm thời không hiển thị',
   },
   category: {
-    label: 'danh mục', description: 'Quản lý các nhóm sản phẩm được kinh doanh tại TLUPhone.',
+    label: 'danh mục', description: `Quản lý các nhóm sản phẩm được kinh doanh tại ${siteConfig.name}.`,
     totalIcon: FiFolder, activeIcon: FiCheckCircle,
     totalNote: 'Các nhóm sản phẩm trong hệ thống', activeNote: 'Danh mục đang hiển thị', inactiveNote: 'Danh mục tạm thời không hiển thị',
   },

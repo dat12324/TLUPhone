@@ -1,3 +1,4 @@
+import siteConfig from '../../data/siteConfig'
 import { Link } from 'react-router-dom'
 import {
   FiArrowLeft,
@@ -24,7 +25,7 @@ const memberBenefits = [
   {
     icon: FiPercent,
     title: 'Nhận thông tin khuyến mãi',
-    description: 'Không bỏ lỡ các ưu đãi mới từ TLUPhone.',
+    description: `Không bỏ lỡ các ưu đãi mới từ ${siteConfig.name}.`,
   },
   {
     icon: FiShield,
@@ -37,19 +38,19 @@ const AuthLayout = ({ title, subtitle, children }) => (
   <section className="min-h-screen bg-white lg:flex lg:h-screen lg:overflow-hidden">
     <aside className="relative hidden w-[54%] overflow-hidden bg-[#f5f5f7] px-10 py-8 lg:flex lg:flex-col xl:px-16 xl:py-10">
       <div className="relative z-10 mx-auto flex h-full w-full max-w-3xl flex-col">
-        <Link to="/" className="flex w-fit items-center gap-3" aria-label="Về trang chủ TLUPhone">
+        <Link to="/" className="flex w-fit items-center gap-3" aria-label={`Về trang chủ ${siteConfig.name}`}>
           <BrandLogo size="lg" />
         </Link>
 
         <div className="mt-9 xl:mt-12">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-            Thành viên TLUPhone
+            Thành viên {siteConfig.name}
           </p>
           <h2 className="mt-3 max-w-2xl text-3xl font-bold leading-tight text-secondary xl:text-4xl">
             Mua sắm dễ dàng hơn với tài khoản của riêng bạn
           </h2>
           <p className="mt-3 text-base text-slate-600 xl:text-lg">
-            Đăng nhập để không bỏ lỡ thông tin và trải nghiệm mua sắm thuận tiện tại TLUPhone.
+            Đăng nhập để không bỏ lỡ thông tin và trải nghiệm mua sắm thuận tiện tại {siteConfig.name}.
           </p>
         </div>
 
@@ -90,7 +91,7 @@ const AuthLayout = ({ title, subtitle, children }) => (
     <div className="min-h-screen bg-white px-5 py-6 sm:px-10 lg:h-screen lg:flex-1 lg:overflow-y-auto lg:px-12 xl:px-20">
       <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-xl flex-col">
         <div className="flex items-center justify-between lg:justify-end">
-          <Link to="/" className="flex items-center gap-2 lg:hidden" aria-label="Về trang chủ TLUPhone">
+          <Link to="/" className="flex items-center gap-2 lg:hidden" aria-label={`Về trang chủ ${siteConfig.name}`}>
             <BrandLogo size="sm" />
           </Link>
           <Link
@@ -111,7 +112,7 @@ const AuthLayout = ({ title, subtitle, children }) => (
         </div>
 
         <p className="pb-2 text-center text-xs text-slate-400">
-          © 2026 TLUPhone · Đại học Thăng Long
+          {siteConfig.footer.copyright.slice(0, -1)} · Đại học Thăng Long
         </p>
       </div>
     </div>
