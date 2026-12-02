@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import {
   FiCamera,
   FiCheckCircle,
@@ -69,6 +69,7 @@ const profileValues = (user) => ({
 })
 
 const ProfilePage = () => {
+  const location = useLocation()
   const { user, isAuthenticated, authLoading, authError, updateProfile, logout } = useAuth()
   const navigate = useNavigate()
   const [passwordOpen, setPasswordOpen] = useState(false)
@@ -305,7 +306,7 @@ const ProfilePage = () => {
             <dd className="min-w-0 break-words text-right text-sm font-medium text-secondary [overflow-wrap:anywhere]">{value}</dd>
           </div>)}
         </dl>
-        {!user.emailVerified && <Link to="/verify-email" state={{ email: user.email }} className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-primary hover:underline">Xác thực địa chỉ email</Link>}
+        {!user.emailVerified && <Link to="/verify-email" state={{ email: user.email, authBackground: location }} className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-primary hover:underline">Xác thực địa chỉ email</Link>}
       </Panel>
 
       <ProfileAddressBook

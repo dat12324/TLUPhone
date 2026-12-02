@@ -1,10 +1,7 @@
 import { useLayoutEffect } from 'react'
-import { useLocation } from 'react-router-dom'
 
 // Chuyển trang lên đầu ngay; đổi bộ lọc trong cùng trang do Page xử lý.
-const ScrollToTop = () => {
-  const { pathname } = useLocation()
-
+const ScrollToTop = ({ pathname }) => {
   useLayoutEffect(() => {
     window.scrollTo({
       top: 0,

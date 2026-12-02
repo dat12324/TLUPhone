@@ -1,6 +1,6 @@
 import siteConfig from '../data/siteConfig'
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/auth/AuthLayout'
 import PasswordInput from '../components/auth/PasswordInput'
 import { useAuth } from '../context/AuthContext'
@@ -13,6 +13,8 @@ const years = Array.from({ length: currentYear - 1899 }, (_, index) => currentYe
 
 const RegisterPage = () => {
   const navigate = useNavigate()
+  const { state } = useLocation()
+  const { authBackground, from } = state ?? {}
   const { register } = useAuth()
   const [form, setForm] = useState({
     fullName: '',
@@ -91,7 +93,7 @@ const RegisterPage = () => {
     })
     setSubmitting(false)
     if (!result.success) { setErrors({ form: result.message }); return }
-    navigate('/login', { replace: true, state: { registered: true, email: form.email.trim() } })
+    navigate('/login', { replace: true, state: { authBackground, from, registered: true, email: form.email.trim() } })
   }
 
   const inputClass = (hasError) =>
@@ -100,11 +102,8 @@ const RegisterPage = () => {
     }`
 
   return (
-    <AuthLayout
-      title="Tạo tài khoản"
-      subtitle="Đăng ký bằng email và mật khẩu. Số điện thoại và ngày sinh không bắt buộc."
-    >
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <AuthLayout title="Đăng ký tài khoản">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
         {errors.form && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-600">{errors.form}</p>}
         <div>
           <label htmlFor="register-name" className="mb-1.5 block text-sm font-medium text-slate-700">Họ và tên</label>
@@ -115,28 +114,13 @@ const RegisterPage = () => {
             autoComplete="name"
             value={form.fullName}
             onChange={updateField}
-            placeholder="Nguyễn Văn An"
+            placeholder="Nhập họ và tên"
             className={inputClass(errors.fullName)}
           />
           {errors.fullName && <p className="mt-1 text-xs text-red-600">{errors.fullName}</p>}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="register-phone" className="mb-1.5 block text-sm font-medium text-slate-700">Số điện thoại</label>
-            <input
-              id="register-phone"
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              value={form.phone}
-              onChange={updateField}
-              placeholder="09xxxxxxxx"
-              className={inputClass(errors.phone)}
-            />
-            {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
-          </div>
+        <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="register-email" className="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
             <input
@@ -146,15 +130,31 @@ const RegisterPage = () => {
               autoComplete="email"
               value={form.email}
               onChange={updateField}
-              placeholder="ban@example.com"
+              placeholder="Nhập địa chỉ email"
               className={inputClass(errors.email)}
             />
             {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
           </div>
+
+          <div>
+            <label htmlFor="register-phone" className="mb-1.5 block text-sm font-medium text-slate-700">Số điện thoại <span className="text-xs text-slate-500">(tùy chọn)</span></label>
+            <input
+              id="register-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              value={form.phone}
+              onChange={updateField}
+              placeholder="Nhập số điện thoại"
+              className={inputClass(errors.phone)}
+            />
+            {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
+          </div>
         </div>
 
         <fieldset>
-          <legend className="mb-1.5 text-sm font-medium text-slate-700">Ngày sinh</legend>
+          <legend className="mb-1.5 text-sm font-medium text-slate-700">Ngày sinh (không bắt buộc)</legend>
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <select name="day" value={form.day} onChange={updateField} className={inputClass(errors.dateOfBirth)} aria-label="Ngày sinh">
               <option value="">Ngày</option>
@@ -172,7 +172,7 @@ const RegisterPage = () => {
           {errors.dateOfBirth && <p className="mt-1 text-xs text-red-600">{errors.dateOfBirth}</p>}
         </fieldset>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2">
           <PasswordInput
             id="register-password"
             name="password"
@@ -183,6 +183,7 @@ const RegisterPage = () => {
             placeholder="Tối thiểu 8 ký tự"
             error={errors.password}
           />
+
           <PasswordInput
             id="register-confirm-password"
             name="confirmPassword"
@@ -218,9 +219,9 @@ const RegisterPage = () => {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="mt-4 text-center text-sm text-slate-600">
         Đã có tài khoản?{' '}
-        <Link to="/login" className="font-semibold text-primary hover:underline">Đăng nhập</Link>
+        <Link to="/login" replace state={{ authBackground, from }} className="font-semibold text-primary hover:underline">Đăng nhập</Link>
       </p>
     </AuthLayout>
   )

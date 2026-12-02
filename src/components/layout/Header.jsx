@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   FiChevronDown,
   FiLogOut,
@@ -72,6 +72,7 @@ const SearchBar = ({ mobile = false }) => {
 }
 
 const Header = () => {
+  const location = useLocation()
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false)
   const accountMenuRef = useRef(null)
   const navigate = useNavigate()
@@ -232,7 +233,8 @@ const Header = () => {
             ) : (
               <Link
                 to="/login"
-                onClick={handleNavClick}
+                state={{ authBackground: location }}
+                aria-haspopup="dialog"
                 className="flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold text-secondary transition hover:text-primary sm:px-2.5"
               >
                 <FiUser className="text-xl" />

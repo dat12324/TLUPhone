@@ -23,18 +23,21 @@ import VouchersPage from '../pages/admin/VouchersPage'
 import CustomersPage from '../pages/admin/CustomersPage'
 import { adminPages } from '../config/adminNavigation'
 
-const AppRoutes = () => (
+const AppRoutes = ({ location, authDialog = false }) => authDialog ? (
   <Routes>
-    <Route path="/" element={<HomePage />} />
-    <Route path="/products" element={<ProductsPage />} />
-    <Route path="/products/:slug" element={<ProductDetailPage />} />
-    <Route path="/cart" element={<CartPage />} />
-    <Route path="/checkout" element={<CheckoutPage />} />
     <Route path="/login" element={<LoginPage />} />
     <Route path="/register" element={<RegisterPage />} />
     <Route path="/forgot-password" element={<ForgotPasswordPage />} />
     <Route path="/change-password" element={<ChangePasswordPage />} />
     <Route path="/verify-email" element={<VerifyEmailPage />} />
+  </Routes>
+) : (
+  <Routes location={location}>
+    <Route path="/" element={<HomePage />} />
+    <Route path="/products" element={<ProductsPage />} />
+    <Route path="/products/:slug" element={<ProductDetailPage />} />
+    <Route path="/cart" element={<CartPage />} />
+    <Route path="/checkout" element={<CheckoutPage />} />
     <Route path="/profile" element={<ProfilePage />} />
     <Route path="/orders" element={<OrdersPage />} />
     <Route path="/admin" element={<AdminLayout />}>

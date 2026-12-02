@@ -31,7 +31,7 @@ const ChangePasswordForm = ({ drawer = false, onBusyChange, onSuccess }) => {
     if (busy) return
     if (!form.currentPassword) { setError('Vui lòng nhập mật khẩu hiện tại.'); return }
     if (form.newPassword.length < 8 || !form.newPassword.trim() || new TextEncoder().encode(form.newPassword).length > 72) {
-      setError('Mật khẩu mới phải có ít nhất 8 ký tự và tối đa 72 byte UTF-8.'); return
+      setError('Mật khẩu mới phải có ít nhất 8 ký tự.'); return
     }
     if (form.newPassword !== form.confirmPassword) { setError('Mật khẩu xác nhận không khớp.'); return }
     setBusy(true); setError(''); setSuccess('')
@@ -59,7 +59,7 @@ const ChangePasswordForm = ({ drawer = false, onBusyChange, onSuccess }) => {
         <PasswordInput id="change-current" name="currentPassword" label="Mật khẩu cũ" autoComplete="current-password" placeholder="Nhập mật khẩu hiện tại" value={form.currentPassword} onChange={update} disabled={busy} />
         <div>
           <PasswordInput id="change-new" name="newPassword" label="Mật khẩu mới" autoComplete="new-password" placeholder="Nhập mật khẩu mới" aria-describedby="change-password-hint" value={form.newPassword} onChange={update} disabled={busy} />
-          <p id="change-password-hint" className="mt-2 text-xs leading-5 text-slate-500">Mật khẩu có ít nhất 8 ký tự, tối đa 72 byte UTF-8.</p>
+          <p id="change-password-hint" className="mt-2 text-xs leading-5 text-slate-500">Mật khẩu có ít nhất 8 ký tự.</p>
         </div>
         <PasswordInput id="change-confirm" name="confirmPassword" label="Nhập lại mật khẩu mới" autoComplete="new-password" placeholder="Nhập lại mật khẩu mới" value={form.confirmPassword} onChange={update} disabled={busy} />
       </div>

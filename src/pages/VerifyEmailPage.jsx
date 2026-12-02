@@ -9,6 +9,7 @@ import { useAuth } from '../context/AuthContext'
 
 const VerifyEmailPage = () => {
   const location = useLocation()
+  const { authBackground } = location.state ?? {}
   const { user, refreshUser } = useAuth()
   const link = useMemo(() => {
     const params = new URLSearchParams(location.hash.slice(1) || location.search)
@@ -73,7 +74,7 @@ const VerifyEmailPage = () => {
       {message && <p role="status" className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
       {status === 'success' ? <div className="text-center">
         <FiCheckCircle className="mx-auto mb-4 text-4xl text-emerald-500" />
-        <Link to={user ? '/profile' : '/login'} className="inline-block rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white">{user ? 'Về tài khoản' : 'Đăng nhập'}</Link>
+        <Link to={user ? '/profile' : '/login'} replace className="inline-block rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white">{user ? 'Về tài khoản' : 'Đăng nhập'}</Link>
       </div> : <form onSubmit={send} noValidate className="space-y-5">
         <div>
           <label htmlFor="verification-email" className="mb-1.5 block text-sm font-medium text-slate-700">Email đã đăng ký</label>
@@ -88,7 +89,7 @@ const VerifyEmailPage = () => {
         <p className="text-xs leading-5 text-slate-500">Kiểm tra hộp thư và thư rác. Liên kết có hiệu lực 15 phút và dùng một lần. Gửi lại cách nhau ít nhất 60 giây.</p>
       </form>}
     </>}
-    {status !== 'checking' && status !== 'success' && <Link to="/login" className="mt-6 block text-center text-sm font-semibold text-primary">Quay lại đăng nhập</Link>}
+    {status !== 'checking' && status !== 'success' && <Link to="/login" replace state={{ authBackground }} className="mt-6 block text-center text-sm font-semibold text-primary">Quay lại đăng nhập</Link>}
   </AuthLayout>
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { FiArrowLeft, FiCheckCircle } from 'react-icons/fi'
 import AuthLayout from '../components/auth/AuthLayout'
 import PasswordInput from '../components/auth/PasswordInput'
@@ -11,6 +11,8 @@ const fieldClass = 'w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm outl
 const buttonClass = 'w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-rose-700 disabled:cursor-wait disabled:opacity-60'
 
 const ForgotPasswordPage = () => {
+  const { state } = useLocation()
+  const { authBackground, from } = state ?? {}
   const { logout } = useAuth()
   const [step, setStep] = useState(0)
   const [form, setForm] = useState({ email: '', otp: '', password: '', confirm: '' })
@@ -56,7 +58,7 @@ const ForgotPasswordPage = () => {
     if (step === 1 && !/^\d{5}$/.test(form.otp)) { setErrorField('otp'); setError('Mã OTP phải gồm đúng 5 chữ số.'); return }
     if (step === 2) {
       if (form.password.length < 8 || !form.password.trim() || new TextEncoder().encode(form.password).length > 72) {
-        setErrorField('password'); setError('Mật khẩu phải có ít nhất 8 ký tự và tối đa 72 byte UTF-8.'); return
+        setErrorField('password'); setError('Mật khẩu phải có ít nhất 8 ký tự'); return
       }
       if (form.password !== form.confirm) { setErrorField('confirm'); setError('Mật khẩu xác nhận không khớp.'); return }
     }
@@ -64,7 +66,7 @@ const ForgotPasswordPage = () => {
     try {
       if (step === 1) {
         const { data: result } = await api.post('/auth/verifyCode', { email: email.trim(), otpCode: form.otp }, { skipAuth: true })
-        if (!result.resetToken || !Number.isFinite(result.expiresIn)) throw new Error('Phản hồi xác thực không hợp lệ.')
+        if (typeof result?.resetToken !== 'string' || !result.resetToken) throw new Error('Phản hồi xác thực không hợp lệ.')
         setResetToken(result.resetToken)
         setNow(Date.now()); setForm(current => ({ ...current, otp: '' })); setMessage(''); setStep(2)
       } else {
@@ -80,7 +82,7 @@ const ForgotPasswordPage = () => {
   return (
     <AuthLayout title={['Quên mật khẩu', 'Xác nhận mã OTP', 'Tạo mật khẩu mới', 'Đặt lại thành công'][step]}
       subtitle={['Nhập email đã đăng ký để nhận mã khôi phục.', 'Nhập mã OTP gồm 5 chữ số để tiếp tục.', 'Tạo mật khẩu mới cho tài khoản của bạn.', 'Bạn có thể đăng nhập bằng mật khẩu mới.'][step]}>
-      <div className="mx-auto w-full max-w-md">
+      <div className="w-full">
         {step < 3 ? <form onSubmit={submit} noValidate aria-busy={busy} className="space-y-5">
           {step === 0 ? <div>
             <label htmlFor="recovery-email" className="mb-2 block text-sm font-medium text-slate-700">Email</label>
@@ -101,9 +103,9 @@ const ForgotPasswordPage = () => {
                 value={form.otp} onChange={update} disabled={busy} aria-invalid={errorField === 'otp'}
                 aria-describedby={errorField === 'otp' ? 'recovery-otp-error recovery-otp-hint' : 'recovery-otp-hint'}
                 className="absolute inset-0 z-10 h-full w-full cursor-text rounded-xl border-0 bg-transparent opacity-0" />
-              <div aria-hidden="true" className="flex justify-center gap-2.5 sm:gap-3">
+              <div aria-hidden="true" className="flex justify-center gap-2 sm:gap-3">
                 {Array.from({ length: 5 }, (_, index) => <span key={index}
-                  className={`flex h-14 w-12 items-center justify-center rounded-xl border bg-white text-xl font-semibold transition-colors sm:h-16 sm:w-14 ${errorField === 'otp' ? 'border-red-400 bg-red-50/40' : 'border-slate-300'} ${index === Math.min(form.otp.length, 4) ? 'group-focus-within:border-primary group-focus-within:ring-2 group-focus-within:ring-primary/15' : ''}`}>
+                  className={`flex h-14 w-9 items-center justify-center rounded-xl border bg-white text-xl font-semibold transition-colors min-[375px]:w-12 sm:h-16 sm:w-14 ${errorField === 'otp' ? 'border-red-400 bg-red-50/40' : 'border-slate-300'} ${index === Math.min(form.otp.length, 4) ? 'group-focus-within:border-primary group-focus-within:ring-2 group-focus-within:ring-primary/15' : ''}`}>
                   {form.otp[index] || <span className="font-normal text-slate-300">–</span>}
                 </span>)}
               </div>
@@ -122,7 +124,7 @@ const ForgotPasswordPage = () => {
 
           {error && !errorField && <p role="alert" className="rounded-lg border border-red-100 bg-red-50 px-3 py-2.5 text-sm leading-6 text-red-700">{error}</p>}
           <div className="grid grid-cols-2 gap-3 pt-3 sm:gap-4">
-            <Link to="/login" aria-disabled={busy} onClick={event => { if (busy) event.preventDefault() }} className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><FiArrowLeft aria-hidden="true" />Quay lại</Link>
+            <Link to="/login" replace state={{ authBackground, from }} aria-disabled={busy} onClick={event => { if (busy) event.preventDefault() }} className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><FiArrowLeft aria-hidden="true" />Quay lại</Link>
             <button type="submit" disabled={busy || (step === 0 && cooldown > 0)} className={buttonClass}>
               {busy ? (sending ? 'Đang gửi mã OTP…' : step === 1 ? 'Đang xác thực…' : 'Đang lưu mật khẩu…') : ['Gửi mã OTP', 'Xác nhận', 'Xác nhận'][step]}
             </button>
@@ -137,7 +139,7 @@ const ForgotPasswordPage = () => {
         </form> : <div className="text-center">
           <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-3xl text-emerald-600"><FiCheckCircle aria-hidden="true" /></span>
           <p role="status" className="mb-6 text-sm leading-6 text-slate-600">{message}</p>
-          <Link to="/login" className={`${buttonClass} inline-block`}>Đăng nhập</Link>
+          <Link to="/login" replace state={{ authBackground, from }} className={`${buttonClass} inline-block`}>Đăng nhập</Link>
         </div>}
       </div>
     </AuthLayout>

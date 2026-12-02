@@ -10,20 +10,24 @@ import ChatbotWidget from './components/common/ChatbotWidget'
 const authPaths = ['/login', '/register', '/forgot-password', '/change-password', '/verify-email']
 
 const AppLayout = () => {
-  const { pathname } = useLocation()
-  const isAuthPage = authPaths.includes(pathname)
+  const location = useLocation()
+  const showAuthDialog = authPaths.includes(location.pathname)
+  const background = showAuthDialog ? location.state?.authBackground ?? '/' : location
+  const pathname = typeof background === 'string' ? background : background.pathname
   const isAdminPage = pathname === '/admin' || pathname.startsWith('/admin/')
 
-  if (isAdminPage) return <AppRoutes />
+  if (isAdminPage) return <><ScrollToTop pathname={pathname} /><AppRoutes /></>
 
   return (
-    <div className={isAuthPage ? 'min-h-screen' : 'min-h-screen flex flex-col'}>
-      {!isAuthPage && <Header />}
-      <main className={isAuthPage ? 'min-h-screen' : 'flex-1'}>
-        <AppRoutes />
+    <div className="min-h-screen flex flex-col">
+      <ScrollToTop pathname={pathname} />
+      <Header />
+      <main className="flex-1">
+        <AppRoutes location={background} />
+        {showAuthDialog && <AppRoutes authDialog />}
       </main>
-      {!isAuthPage && <Footer />}
-      {!isAuthPage && <ChatbotWidget />}
+      <Footer />
+      <ChatbotWidget />
     </div>
   )
 }
@@ -33,7 +37,6 @@ function App() {
     <AuthProvider>
       <CartProvider>
         <Router>
-          <ScrollToTop />
           <AppLayout />
         </Router>
       </CartProvider>
