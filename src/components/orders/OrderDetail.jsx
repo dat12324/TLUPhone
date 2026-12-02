@@ -22,7 +22,7 @@ const InfoRow = ({ label, children, emphasis = false }) => (
   </div>
 )
 
-export default function OrderDetail({ order }) {
+export default function OrderDetail({ order, showPaymentSuccess = true }) {
   const cancelled = order.status === 'cancelled'
   const currentStep = steps.findIndex(([status]) => status === order.status)
   const quantity = order.items.reduce((sum, item) => sum + item.quantity, 0)
@@ -30,7 +30,7 @@ export default function OrderDetail({ order }) {
   const badge = cancelled ? 'bg-red-50 text-red-700' : order.status === 'delivered' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'
 
   return <div className="space-y-4 text-sm">
-    {order.paymentMethod === 'VNPAY' && order.paymentStatus === 'paid' && (
+    {showPaymentSuccess && order.paymentMethod === 'VNPAY' && order.paymentStatus === 'paid' && (
       <section className={panel} aria-labelledby="payment-success" role="status">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">

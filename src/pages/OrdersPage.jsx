@@ -162,7 +162,7 @@ const OrdersPage = ({ admin = false }) => {
       onRetry={()=>setReload(value=>value+1)} onDetail={openDetail} onCancel={order=>setCancelTarget(order)} onLogout={logout} />}
     {detail && <SideDrawer title="Chi tiết đơn hàng" busy={busy} onClose={() => { detailRequest.current?.abort(); setDetail(null); setActionError('') }}>
       <div className="min-h-0 flex-1 overflow-y-auto bg-slate-50 p-4">
-        <OrderDetail order={detail} />
+        <OrderDetail order={detail} showPaymentSuccess={!admin} />
         {actionError && <p role="alert" className="mt-4 text-sm text-red-600">{actionError}</p>}
       </div>
       <footer className="flex flex-wrap justify-end gap-2 border-t border-slate-200 p-5">{(admin ? nextStatuses[detail.status] || [] : (['pending', 'confirmed'].includes(detail.status) && (detail.paymentMethod !== 'VNPAY' || detail.paymentStatus === 'failed')) ? ['cancelled'] : []).map(target => <button key={target} type="button" disabled={busy} onClick={() => admin ? changeStatus(detail, target) : setCancelTarget(detail)} className={`${buttonClass} ${target === 'cancelled' ? 'text-red-600' : 'text-primary'}`}>{busy ? 'Đang xử lý…' : target === 'cancelled' ? 'Hủy đơn hàng' : labels[target]}</button>)}</footer>

@@ -94,7 +94,7 @@ const BannersPage = () => {
                 {group.items.map(banner => <tr key={banner._id} className="hover:bg-slate-50/60">
                 <td className="max-w-xs px-5 py-4"><div className="flex items-center gap-3">
                   {banner.image?.url ? <img src={banner.image.url} alt={banner.title} onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/products/placeholder.svg' }} className="h-16 w-24 shrink-0 rounded-lg border border-slate-200 object-contain" /> : <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500">Không có ảnh</span>}
-                  <div className="min-w-0"><p className="font-semibold text-secondary">{banner.title}</p><p className="mt-1 truncate text-xs text-slate-500">{banner.link || 'Chưa đặt liên kết'}</p></div>
+                  <div className="min-w-0"><p className="font-semibold text-secondary">{banner.title}</p></div>
                 </div></td>
                 <td className="px-5 py-4">{bannerPositions[banner.position]}</td><td className="px-5 py-4">{banner.displayOrder}</td>
                 <td className="px-5 py-4 text-xs leading-6 text-slate-500"><p>Từ: {banner.startsAt ? new Date(banner.startsAt).toLocaleString('vi-VN') : 'Không giới hạn'}</p><p>Đến: {banner.endsAt ? new Date(banner.endsAt).toLocaleString('vi-VN') : 'Không giới hạn'}</p></td>
